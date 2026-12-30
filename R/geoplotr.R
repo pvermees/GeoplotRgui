@@ -101,7 +101,7 @@ functions <- list(
   cart_HFS=list(
       params=list(
           Ti="Ti_prop", La="La", Ce="Ce", Pr="Pr", Nd="Nd", Sm="Sm",
-          Eu="Eu", Gd="Gd", Tb="Tb", Dy="Dy", Ho="Ho",
+          Gd="Gd", Tb="Tb", Dy="Dy", Ho="Ho",
           Er="Er", Tm="Tm", Yb="Yb", Lu="Lu", Sc="Sc", Y="Y",
           Zr="Zr", Nb="Nb", Hf="Hf", Ta="Ta", Pb="Pb", Th="Th", U="U",
           NdNd="NdNd", SrSr="SrSr", Pb64="Pb64", Pb74="Pb74",
@@ -122,7 +122,7 @@ functions <- list(
       params=list(
         SiO2="SiO2", TiO2="TiO2", Al2O3="Al2O3", Fe2O3="Fe2O3", FeO="FeO",
         MnO="MnO", MgO="MgO", CaO="CaO", Na2O="Na2O", K2O="K2O",
-        H2O="H2O", CO2="CO2", P2O5="P2O5", Fl="Fl", S="S"
+        H2O="H2O", CO2="CO2", P2O5="P2O5", F="Fl", S="S"
       ),
       optiongroups=c("CIPW")
   ),
@@ -130,7 +130,7 @@ functions <- list(
       params=list(
         SiO2="SiO2", TiO2="TiO2", Al2O3="Al2O3", Fe2O3="Fe2O3", FeO="FeO",
         MnO="MnO", MgO="MgO", CaO="CaO", Na2O="Na2O", K2O="K2O",
-        H2O="H2O", CO2="CO2", P2O5="P2O5", Fl="Fl", S="S"
+        H2O="H2O", CO2="CO2", P2O5="P2O5", F="Fl", S="S"
       )
   ),
   CrY=list(
@@ -631,8 +631,8 @@ examples <- list(
     F=getCathColumn("FeOT"),
     T=getCathColumn("TiO2"),
     M=getCathColumn("MgO"),
-    An=c(70,75,73),
-    Ab=c(20,10,27),
+    An=c(20,10,27),
+    Ab=c(70,75,73),
     Or=c(10,15,0),
     Qtz=c(50,40,0,0,80,60),
     Aspar=c(10,20,50,0,0,20),
@@ -655,7 +655,7 @@ examples <- list(
     nbnasr_units=c("ppm","wt%","ppm"),
     tismv_units=c("wt%","ppm","ppm"),
     tizrysr_units=c("wt%","ppm","ppm","ppm"),
-    cart_HFS_units=c("ppm"),
+    cart_HFS_units=c("wt%"),
     cart_ratios_units=c("wt%"),
     true=TRUE,
     false= FALSE,
@@ -770,6 +770,8 @@ aliases <- list(
                       Nb,Hf,Ta,Pb,Th,U,NdNd,SrSr,Pb64,Pb74,Pb84,units,...){
     if (units[[1]] == "ppm") {
       TiO2 <- GeoplotR::ppm2wtpct(Ti, "TiO2")
+    } else {
+      TiO2 <- Ti
     }
     dat <- data.frame(TiO2=TiO2,La=La,Ce=Ce,Pr=Pr,Nd=Nd,Sm=Sm,Gd=Gd,
                       Tb=Tb,Dy=Dy,Ho=Ho,Er=Er,Tm=Tm,Yb=Yb,Lu=Lu,Sc=Sc,
