@@ -10,6 +10,7 @@ Run GeoplotR from a web browser.
 | Install as R package | `npm install` |
 | create R package | `cd .. ; R CMD build GeoplotRgui` |
 | start a server on port 50056 | `npm run server` |
+| run the tests | `npm test` |
 
 ## Deployment
 
@@ -139,12 +140,12 @@ Copy the file `geoplotr/etc/nginx/app.d/geoplotr.conf` into
 into `/etc/nginx/conf.d/`. Now restart *nginx* with:
 
 ```sh
-sudo systemctl nginx restart
+sudo systemctl restart nginx
 ```
 
 and (providing that you also started the **geoplotr** service as
 described above) you should see **geoplotr** appear on
-[http://localhost/geoplotr/] (the trailing `/` is importatn).
+[http://localhost/geoplotr/] (the trailing `/` is important).
 If not, see the **Configuring GeoplotR** section below.
 
 ### Set up auto-updating
@@ -153,7 +154,8 @@ To ensure that **GeoplotR** is up-to-date, it is a good idea to set up
 auto-updating.
 
 Copy the file `geoplotr/etc/cron.weekly/geoplotr` into
-`/etc/cron.weekly/`. This sets up the updating script to run every
+`/etc/cron.weekly/` and make it executable with
+`sudo chmod 755 /etc/cron.weekly/geoplotr`. This sets up the updating script to run every
 week (normally Sunday morning). You can run it yourself at any
 time with:
 

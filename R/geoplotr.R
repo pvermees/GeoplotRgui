@@ -57,9 +57,9 @@ functiongroups <- list(
 functions <- list(
   AFM=list(
     params=list(
-      A="A",
-      F="F",
-      M="M",
+      a="A",
+      f="F",
+      m="M",
       ternary="ternaryLogratio",
       twostage="twoStage"
     ),
@@ -67,9 +67,9 @@ functions <- list(
   ),
   ATM=list(
     params=list(
-      A="A",
-      T="T",
-      M="M",
+      a="A",
+      t="T",
+      m="M",
       ternary="ternaryLogratio"
     ),
     optiongroups=c("plot","decisionLine","labels","BF")
@@ -96,18 +96,18 @@ functions <- list(
           Pb="Pb", Th="Th", U="U", NdNd="NdNd",
           SrSr="SrSr", Pb64="Pb64", Pb74="Pb74", Pb84="Pb84"
       ),
-      optiongroups=c("plot")
+      optiongroups=c("tree")
   ),
   cart_HFS=list(
       params=list(
           Ti="Ti_prop", La="La", Ce="Ce", Pr="Pr", Nd="Nd", Sm="Sm",
-          Eu="Eu", Gd="Gd", Tb="Tb", Dy="Dy", Ho="Ho",
+          Gd="Gd", Tb="Tb", Dy="Dy", Ho="Ho",
           Er="Er", Tm="Tm", Yb="Yb", Lu="Lu", Sc="Sc", Y="Y",
           Zr="Zr", Nb="Nb", Hf="Hf", Ta="Ta", Pb="Pb", Th="Th", U="U",
           NdNd="NdNd", SrSr="SrSr", Pb64="Pb64", Pb74="Pb74",
           Pb84="Pb84", units="cart_HFS_units"
       ),
-      optiongroups=c("plot")
+      optiongroups=c("tree")
   ),
   cart_ratios=list(
       params=list(
@@ -116,13 +116,13 @@ functions <- list(
           Sc="Sc", V="V", Sr="Sr", Y="Y", Zr="Zr", Nb="Nb", Hf="Hf", Ta="Ta",
           Th="Th", U="U", units="cart_ratios_units"
       ),
-      optiongroups=c("plot")
+      optiongroups=c("tree")
   ),
   CIPW=list(
       params=list(
         SiO2="SiO2", TiO2="TiO2", Al2O3="Al2O3", Fe2O3="Fe2O3", FeO="FeO",
         MnO="MnO", MgO="MgO", CaO="CaO", Na2O="Na2O", K2O="K2O",
-        H2O="H2O", CO2="CO2", P2O5="P2O5", Fl="Fl", S="S"
+        H2O="H2O", CO2="CO2", P2O5="P2O5", F="Fl", S="S"
       ),
       optiongroups=c("CIPW")
   ),
@@ -130,7 +130,7 @@ functions <- list(
       params=list(
         SiO2="SiO2", TiO2="TiO2", Al2O3="Al2O3", Fe2O3="Fe2O3", FeO="FeO",
         MnO="MnO", MgO="MgO", CaO="CaO", Na2O="Na2O", K2O="K2O",
-        H2O="H2O", CO2="CO2", P2O5="P2O5", Fl="Fl", S="S"
+        H2O="H2O", CO2="CO2", P2O5="P2O5", F="Fl", S="S"
       )
   ),
   CrY=list(
@@ -167,17 +167,17 @@ functions <- list(
   ),
   QAPF=list(
       params=list(
-          Q="Qtz",
-          A="Aspar",
-          P="Pspar",
-          F="Foid",
+          q="Qtz",
+          a="Aspar",
+          p="Pspar",
+          f="Foid",
           volcanic="volcanic"
       ),
       optiongroups=c("plot","labels")
   ),
   SrY=list(
       params=list(
-          Sr="Sr",
+          Sr="Sr_SrY",
           Y="Y_SrY"
       ),
       optiongroups=c("plot","labels")
@@ -273,7 +273,7 @@ functions <- list(
       params=list(
           Nb="Nb",
           Na="Na_prop",
-          Sr="Sc",
+          Sr="Sr",
           units="nbnasr_units",
           ternary="nbnasr_ternary"
       ),
@@ -419,8 +419,6 @@ params <- list(
   M=list(type="floatCol", data="M"),
   ternaryLogratio=list(type="b", data="true"),
   twoStage=list(type="b", data="true"),
-  kde=list(type="b", data="false"),
-  BF=list(type="b", data="true"),
   # AnAbOr
   An=list(type="floatCol", data="An"),
   Ab=list(type="floatCol", data="Ab"),
@@ -439,8 +437,6 @@ params <- list(
   Y_SrY=list(type="floatCol", data="Y_SrY"),
   # TAS
   plutonic=list(type="b", data="false"),
-  showlabels=list(type="b", data="true"),
-  shortlabels=list(type="b", data="true"),
   # Nb-Zr-Y
   nbzry_type=list(type="nbzry_type", data="nbzry_type"),
   nbzry_ternary=list(type="b", data=TRUE),
@@ -478,13 +474,16 @@ params <- list(
 optiongroups <- list(
   plot=list(
     cex=list(type="f", initial=1),
-    lwd=list(type="u8", initial=1),
+    lwd=list(type="f", initial=1),
     pch=list(type="u8", initial=21)#,
     #bg=list(type="color", initial=NULL),
     #col=list(type="color", initial='#000')
   ),
+  tree=list(
+    cex=list(type="f", initial=1)
+  ),
   decisionLine=list(
-    dlwd=list(type="u8", initial=1.5)#,
+    dlwd=list(type="f", initial=1.5)#,
     #dcol=list(type="color", initial="blue")
   ),
   BF=list(
@@ -631,8 +630,8 @@ examples <- list(
     F=getCathColumn("FeOT"),
     T=getCathColumn("TiO2"),
     M=getCathColumn("MgO"),
-    An=c(70,75,73),
-    Ab=c(20,10,27),
+    An=c(20,10,27),
+    Ab=c(70,75,73),
     Or=c(10,15,0),
     Qtz=c(50,40,0,0,80,60),
     Aspar=c(10,20,50,0,0,20),
@@ -655,7 +654,7 @@ examples <- list(
     nbnasr_units=c("ppm","wt%","ppm"),
     tismv_units=c("wt%","ppm","ppm"),
     tizrysr_units=c("wt%","ppm","ppm","ppm"),
-    cart_HFS_units=c("ppm"),
+    cart_HFS_units=c("wt%"),
     cart_ratios_units=c("wt%"),
     true=TRUE,
     false= FALSE,
@@ -742,8 +741,13 @@ aliases <- list(
       MgO=MgO, CaO=CaO, Na2O=Na2O, K2O=K2O, H2O=H2O, CO2=CO2, P2O5=P2O5,
       F=Fl, S=S, check.names=FALSE
     )
-    result <- GeoplotR::Catanorm(wrdata)
-    as.data.frame(result)
+    result <- as.data.frame(GeoplotR::Catanorm(wrdata))
+    # Catanorm omits samples that it cannot calculate: restore them as empty
+    # rows so that the output lines up with the input
+    i <- match(seq_len(nrow(wrdata)), as.integer(rownames(result)))
+    result <- result[i, , drop=FALSE]
+    rownames(result) <- NULL
+    result
   },
   cart_all = function(SiO2,TiO2,Al2O3,Fe2O3,FeO,CaO,MgO,
                       MnO,K2O,Na2O,P2O5,La,Ce,Pr,Nd,Sm,
@@ -770,6 +774,8 @@ aliases <- list(
                       Nb,Hf,Ta,Pb,Th,U,NdNd,SrSr,Pb64,Pb74,Pb84,units,...){
     if (units[[1]] == "ppm") {
       TiO2 <- GeoplotR::ppm2wtpct(Ti, "TiO2")
+    } else {
+      TiO2 <- Ti
     }
     dat <- data.frame(TiO2=TiO2,La=La,Ce=Ce,Pr=Pr,Nd=Nd,Sm=Sm,Gd=Gd,
                       Tb=Tb,Dy=Dy,Ho=Ho,Er=Er,Tm=Tm,Yb=Yb,Lu=Lu,Sc=Sc,
@@ -800,11 +806,89 @@ aliases <- list(
   }
 )
 
+# are there any numbers in the input table?
+hasData <- function(args, fname) {
+  ids <- names(Filter(function(key) {
+    type <- types[[params[[key]]$type]]
+    !is.null(type) && type$kind == "column"
+  }, functions[[fname]]$params))
+  any(vapply(args[intersect(ids, names(args))], function(column) {
+    any(is.finite(suppressWarnings(as.numeric(unlist(column)))))
+  }, logical(1)))
+}
+
+# LDA and QDA return lists, which shinylight cannot show in the output table
+tabulate_result <- function(out) {
+  if (is.list(out) && !is.null(out$class) && !is.null(out$posterior)) {
+    out <- data.frame(class=as.character(out$class), out$posterior,
+                      check.names=FALSE)
+  }
+  out
+}
+
+wrapFunction <- function(fun, fname) {
+  force(fun)
+  force(fname)
+  function(...) {
+    if (!hasData(list(...), fname)) {
+      stop("Please enter some data in the input table.", call.=FALSE)
+    }
+    tabulate_result(fun(...))
+  }
+}
+
+makeInterface <- function() {
+  calculators <- list(
+    AFM = GeoplotR::AFM,
+    AnAbOr = GeoplotR::AnAbOr,
+    ATM = GeoplotR::ATM,
+    CrY = GeoplotR::CrY,
+    LaYb = GeoplotR::LaYb,
+    LuEuSr = GeoplotR::LuEuSr,
+    NbLaYb = GeoplotR::NbLaYb,
+    NbNaSr = aliases$NbNaSr,
+    NbZrY = GeoplotR::NbZrY,
+    Pearce1976 = aliases$Pearce1976,
+    QAPF = GeoplotR::QAPF,
+    SrY = GeoplotR::SrY,
+    TAS = GeoplotR::TAS,
+    ThCo = GeoplotR::ThCo,
+    ThNbLaYb = GeoplotR::ThNbLaYb,
+    ThTaHf = GeoplotR::ThTaHf,
+    TiSiSr = aliases$TiSiSr,
+    TiSmV = aliases$TiSmV,
+    TiV = aliases$TiV,
+    TiVSc = aliases$TiVSc,
+    TiZrY = aliases$TiZrY,
+    TiZrYSr = aliases$TiZrYSr,
+    CIPW = aliases$CIPW,
+    Niggli = aliases$Niggli,
+    cart_all = aliases$cart_all,
+    cart_HFS = aliases$cart_HFS,
+    cart_ratios = aliases$cart_ratios,
+    YbTa = GeoplotR::YbTa,
+    YbTaRb = GeoplotR::YbTaRb,
+    YNb = GeoplotR::YNb,
+    YNbRb = GeoplotR::YNbRb,
+    ZrTi = aliases$ZrTi
+  )
+  interface <- Map(wrapFunction, calculators, names(calculators))
+  interface$getSchema <- function() {
+    list(
+      functiongroups = functiongroups,
+      functions = functions, params = params, types = types,
+      data = examples, optiongroups = optiongroups
+    )
+  }
+  interface
+}
+
 #' Starts the \code{GeoplotR} GUI
 #'
 #' Opens a web-browser with a Graphical User Interface (GUI) for the
 #' \code{GeoplotR} package.
-#' @param host IP address to listen on, default is 0.0.0.0 (all interfaces)
+#' @param host IP address to listen on, default is 127.0.0.1 (this
+#' computer only). Use 0.0.0.0 to accept connections from other computers.
 #' @param port Internet port of the virtual server. If not defined, a
 #' random free port will be chosen and the browser will be opened
 #' to show the GUI.
@@ -819,53 +903,12 @@ aliases <- list(
 #' GeoplotR(host='127.0.0.1', port=3820, daemonize=TRUE)
 #' }
 #' @export
-GeoplotR <- function(host='0.0.0.0', port=NULL, daemonize=FALSE) {
+GeoplotR <- function(host='127.0.0.1', port=NULL, daemonize=FALSE) {
   appDir <- system.file("www", package = "GeoplotRgui")
   if (appDir == "") {
     stop("Could not find www directory. Try re-installing `GeoplotRgui`.",
       call. = FALSE)
   }
   shinylight::slServer(host=host, port=port, appDir=appDir, daemonize=daemonize,
-    interface=list(
-      AFM = GeoplotR::AFM,
-      AnAbOr = GeoplotR::AnAbOr,
-      ATM = GeoplotR::ATM,
-      CrY = GeoplotR::CrY,
-      LaYb = GeoplotR::LaYb,
-      LuEuSr = GeoplotR::LuEuSr,
-      NbLaYb = GeoplotR::NbLaYb,
-      NbNaSr = aliases$NbNaSr,
-      NbZrY = GeoplotR::NbZrY,
-      Pearce1976 = aliases$Pearce1976,
-      QAPF = GeoplotR::QAPF,
-      SrY = GeoplotR::SrY,
-      TAS = GeoplotR::TAS,
-      ThCo = GeoplotR::ThCo,
-      ThNbLaYb = GeoplotR::ThNbLaYb,
-      ThTaHf = GeoplotR::ThTaHf,
-      TiSiSr = aliases$TiSiSr,
-      TiSmV = aliases$TiSmV,
-      TiV = aliases$TiV,
-      TiVSc = aliases$TiVSc,
-      TiZrY = aliases$TiZrY,
-      TiZrYSr = aliases$TiZrYSr,
-      CIPW = aliases$CIPW,
-      Niggli = aliases$Niggli,
-      cart_all = aliases$cart_all,
-      cart_HFS = aliases$cart_HFS,
-      cart_ratios = aliases$cart_ratios,
-      YbTa = GeoplotR::YbTa,
-      YbTaRb = GeoplotR::YbTaRb,
-      YNb = GeoplotR::YNb,
-      YNbRb = GeoplotR::YNbRb,
-      ZrTi = aliases$ZrTi,
-      getSchema = function() {
-        list(
-          functiongroups = functiongroups,
-          functions = functions, params = params, types = types,
-          data = examples, optiongroups = optiongroups
-        )
-      }
-    )
-  )
+    interface=makeInterface())
 }

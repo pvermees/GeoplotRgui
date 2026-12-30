@@ -4,10 +4,11 @@
 \alias{GeoplotR}
 \title{Starts the \code{GeoplotR} GUI}
 \usage{
-GeoplotR(host = "0.0.0.0", port = NULL, daemonize = FALSE)
+GeoplotR(host = "127.0.0.1", port = NULL, daemonize = FALSE)
 }
 \arguments{
-\item{host}{IP address to listen on, default is 0.0.0.0 (all interfaces)}
+\item{host}{IP address to listen on, default is 127.0.0.1 (this
+computer only). Use 0.0.0.0 to accept connections from other computers.}
 
 \item{port}{Internet port of the virtual server. If not defined, a
 random free port will be chosen and the browser will be opened

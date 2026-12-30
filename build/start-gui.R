@@ -1,7 +1,7 @@
 args <- commandArgs(trailingOnly=TRUE)
 options(warn=2)
 install.packages('.', repos=NULL, type="source")
-host <- '0.0.0.0'
+host <- '127.0.0.1'
 port <- 8080
 if (0 < length(args)) {
     address <- unlist(strsplit(args[1],':'))
