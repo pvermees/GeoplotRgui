@@ -10,6 +10,24 @@
 	  }
   },
   "params" : {
+	"a": {
+	    "name": "A"
+	},
+	"f": {
+	    "name": "F"
+	},
+	"m": {
+	    "name": "M"
+	},
+	"t": {
+	    "name": "T"
+	},
+	"q": {
+	    "name": "Q"
+	},
+	"p": {
+	    "name": "P"
+	},
     "Ti": {
       "name": "Ti",
       "help": "Concentrazioni di titanio (ppm) o TiO₂ (% in peso)"
@@ -24,10 +42,6 @@
     },
     "tizry_type": {
       "name": "Tipo d'analisi"
-    },
-    "tizry_plot": {
-      "name": "Diagramma ternario",
-      "help": "Fare una diagramma ternario, invece di una diagramma log ratio"
     },
     "Na2O": {
       "name": "Na₂O"

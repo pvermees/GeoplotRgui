@@ -57,9 +57,9 @@ functiongroups <- list(
 functions <- list(
   AFM=list(
     params=list(
-      A="A",
-      F="F",
-      M="M",
+      a="A",
+      f="F",
+      m="M",
       ternary="ternaryLogratio",
       twostage="twoStage"
     ),
@@ -67,9 +67,9 @@ functions <- list(
   ),
   ATM=list(
     params=list(
-      A="A",
-      T="T",
-      M="M",
+      a="A",
+      t="T",
+      m="M",
       ternary="ternaryLogratio"
     ),
     optiongroups=c("plot","decisionLine","labels","BF")
@@ -167,10 +167,10 @@ functions <- list(
   ),
   QAPF=list(
       params=list(
-          Q="Qtz",
-          A="Aspar",
-          P="Pspar",
-          F="Foid",
+          q="Qtz",
+          a="Aspar",
+          p="Pspar",
+          f="Foid",
           volcanic="volcanic"
       ),
       optiongroups=c("plot","labels")

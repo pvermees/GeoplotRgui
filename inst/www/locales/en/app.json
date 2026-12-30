@@ -132,6 +132,30 @@
 	}
     },
     "params" : {
+	"a": {
+	    "name": "A",
+	    "help": "A-F-M and A-T-M: Na₂O+K₂O (wt%); QAPF: alkali feldspar (%)"
+	},
+	"f": {
+	    "name": "F",
+	    "help": "A-F-M: total iron as FeO (wt%); QAPF: feldspathoid (%)"
+	},
+	"m": {
+	    "name": "M",
+	    "help": "MgO (wt%)"
+	},
+	"t": {
+	    "name": "T",
+	    "help": "TiO₂ (wt%)"
+	},
+	"q": {
+	    "name": "Q",
+	    "help": "quartz (%)"
+	},
+	"p": {
+	    "name": "P",
+	    "help": "plagioclase feldspar (%)"
+	},
 	"nbzry_type": {
 	    "name": "Analysis type",
 	    "help": "Type of analysis; LDA, QDA or Meschede"
@@ -227,14 +251,6 @@
 	    "name": "Volcanic",
 	    "help": "If ticked, produces the volcanic QAPF diagram of Le Maitre et al. (2004), otherwise produces the diagram of Streckeisen (1967)"
 	},
-	"showlabels": {
-	    "name": "Show labels",
-	    "help": "Label the discrimination fields"
-	},
-	"shortlabels": {
-	    "name": "Short labels",
-	    "help": "Abbreviate the field labels"
-	},
 	"ternaryLogratio": {
 	    "name": "Ternary",
 	    "help": "Ternary or logratio plot"
@@ -242,18 +258,6 @@
 	"twoStage": {
 	    "name": "Two stage",
 	    "help": "Applies the two-stage magma evolution model of Vermeesch and Pease (2021), rather than the single-stage model"
-	},
-	"kde": {
-	    "name": "KDE",
-	    "help": "Adds a kernel density estimate of the Bowen-Fenner indices on a radial scale (only for Logratio plot)"
-	},
-	"bandwidth": {
-	    "name": "Bandwidth",
-	    "help": "The smoothing bandwidth to be used for the kernel density estimate"
-	},
-	"BF": {
-	    "name": "Decision",
-	    "help": "Adds the decision boundary between the tholeiitic and calc-alkaline magma series to the plot (only for Ternary plot)"
 	},
 	"An": {
 	    "name": "Anorthite",
