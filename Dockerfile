@@ -1,18 +1,15 @@
-FROM alpine:3.15
+FROM alpine:3.22
 
-RUN apk add build-base xfce4-dev-tools R R-dev ttf-liberation
+RUN apk add build-base autoconf automake libtool cmake linux-headers zlib-dev \
+    R R-dev R-doc ttf-liberation
 
 WORKDIR /app
 
 RUN Rscript --vanilla -e \
-    "install.packages(c('remotes','later','jsonlite','httpuv'), \
+    "options(warn=2); install.packages(c('remotes','shinylight','MASS','rpart'), \
     repos='https://cloud.r-project.org')"
 RUN Rscript --vanilla -e \
-    "remotes::install_github('tim-band/GeoplotR@beta')"
-RUN Rscript --vanilla -e \
-    "remotes::install_github('tim-band/GeoplotRgui')"
-RUN Rscript --vanilla -e \
-    "remotes::install_github('tim-band/shinylight@v0.5')"
+    "options(warn=2); remotes::install_github('pvermees/GeoplotR', upgrade='never')"
 
 COPY DESCRIPTION /app/DESCRIPTION
 COPY NAMESPACE /app/NAMESPACE

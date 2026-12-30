@@ -2,3 +2,4 @@
 .Rhistory
 Rplots.pdf
 node_modules
+*.Rcheck

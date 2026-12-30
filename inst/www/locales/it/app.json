@@ -1,47 +1,254 @@
 {
+  "title": "GeoplotR",
+  "homelink": "https://github.com/pvermees/GeoplotR",
   "functions": {
-    "TiZrY": {
-    	"name": "Ti-Zr-Y",
-		  "help": "Ti-Zr-Y diagramma di discriminazione tettonica"
-	  },
-    "TAS": {
-	    "name": "TAS",
-		  "help": "Total Alkali Silica diagram"
-	  }
-  },
-  "params" : {
-	"a": {
-	    "name": "A"
-	},
-	"f": {
-	    "name": "F"
-	},
-	"m": {
-	    "name": "M"
-	},
-	"t": {
-	    "name": "T"
-	},
-	"q": {
-	    "name": "Q"
-	},
-	"p": {
-	    "name": "P"
-	},
-    "Ti": {
-      "name": "Ti",
-      "help": "Concentrazioni di titanio (ppm) o TiO₂ (% in peso)"
+    "Bowen vs. Fenner": {
+      "name": "Bowen e Fenner"
     },
-    "Zr": {
-  		"name": "Zr",
-	  	"help": "Concentrazioni di Zircone"
-	  },
-    "Y": {
-      "name": "Y",
-      "help": "Concentrazioni di Ittrio"
+    "normative calculations": {
+      "name": "calcoli normativi"
+    },
+    "rock identification": {
+      "name": "classificazione delle rocce"
+    },
+    "discrimination diagrams (basalt)": {
+      "name": "diagrammi di discriminazione (basalti)"
+    },
+    "discrimination diagrams (granite)": {
+      "name": "diagrammi di discriminazione (graniti)"
+    },
+    "decision trees": {
+      "name": "alberi decisionali"
+    },
+    "cart_all": {
+      "name": "CART (tutti)",
+      "help": "Albero decisionale per la discriminazione tettonica dei basalti basato su elementi maggiori, elementi in traccia e rapporti isotopici (Vermeesch, 2006)"
+    },
+    "cart_HFS": {
+      "name": "CART (HFS)",
+      "help": "Albero decisionale per la discriminazione tettonica dei basalti basato solo sugli elementi ad alta forza di campo (Vermeesch, 2006)"
+    },
+    "cart_ratios": {
+      "name": "CART (rapporti)",
+      "help": "Albero decisionale per la discriminazione tettonica dei basalti basato su rapporti tra elementi in traccia (Vermeesch, 2007)"
+    },
+    "ThTaHf": {
+      "name": "Th-Ta-Hf",
+      "help": "Diagramma di discriminazione tettonica Th-Ta-Hf di Wood (1980)"
+    },
+    "TiV": {
+      "name": "Ti-V",
+      "help": "Diagramma di discriminazione tettonica Ti-V di Shervais (1982)"
+    },
+    "TiZrY": {
+      "name": "Ti-Zr-Y",
+      "help": "Diagramma di discriminazione tettonica Ti-Zr-Y di Pearce e Cann (1973)"
+    },
+    "TiZrYSr": {
+      "name": "Ti-Zr-Y-Sr",
+      "help": "Diagramma di discriminazione tettonica Ti-Zr-Y-Sr di Vermeesch (2006)"
+    },
+    "Pearce1976": {
+      "name": "Pearce (1976)",
+      "help": "Analisi discriminante lineare dei basalti oceanici di Pearce (1976), senza Fe₂O₃ e riformulata con i rapporti logaritmici da Vermeesch (2006)"
+    },
+    "ZrTi": {
+      "name": "Zr-Ti",
+      "help": "Diagrammi di discriminazione dei basalti Zr-Ti di Pearce e Cann (1973) e Ti-Zr di Dilek e Furnes (2009)"
+    },
+    "TAS": {
+      "name": "TAS",
+      "help": "Diagramma alcali totali-silice"
+    },
+    "AFM": {
+      "name": "AFM",
+      "help": "Diagramma A-F-M"
+    },
+    "ATM": {
+      "name": "ATM",
+      "help": "Diagramma A-T-M"
+    },
+    "AnAbOr": {
+      "name": "An-Ab-Or",
+      "help": "Diagramma An-Ab-Or di Barker (1979) per tonaliti, trondhjemiti, granodioriti e graniti"
+    },
+    "CIPW": {
+      "name": "CIPW",
+      "help": "Mineralogia normativa CIPW (% in peso)"
+    },
+    "Niggli": {
+      "name": "Niggli",
+      "help": "Mineralogia normativa cationica di Niggli (catanorma)"
+    },
+    "CrY": {
+      "name": "Cr-Y",
+      "help": "Diagramma Cr-Y di Dilek et al. (2007) per MORB, IAT e boniniti"
+    },
+    "LaYb": {
+      "name": "La/Yb-Yb",
+      "help": "Diagramma (La/Yb)_N-Yb_N di Martin (1986), che distingue le serie TTG archeane e le adakiti più recenti dagli archi insulari classici"
+    },
+    "SrY": {
+      "name": "Sr/Y-Y",
+      "help": "Diagramma (Sr/Y)-Y di Drummond (1990), che distingue le serie TTG archeane e le adakiti più recenti dagli archi insulari classici"
+    },
+    "NbLaYb": {
+      "name": "Nb-La-Yb",
+      "help": "Discriminazione tra MORB, isole oceaniche e vari basalti di arco, Hollocher et al. (2012)"
+    },
+    "ThNbLaYb": {
+      "name": "Th-Nb-La-Yb",
+      "help": "Discriminazione tra MORB, isole oceaniche e vari basalti di arco, Hollocher et al. (2012)"
+    },
+    "NbZrY": {
+      "name": "Nb-Zr-Y",
+      "help": "Discriminazione tra basalti di arco, MORB e intraplacca, Meschede (1986)"
+    },
+    "QAPF": {
+      "name": "QAPF",
+      "help": "Diagramma quarzo - feldspato alcalino - plagioclasio - feldspatoidi di Streckeisen (1967)"
+    },
+    "ThCo": {
+      "name": "Th-Co",
+      "help": "Diagramma Th-Co di Hastie et al. (2007) per serie di arco tholeiitiche, calcalcaline e alcaline, e composizioni basaltiche, andesitiche e riolitiche"
+    },
+    "YNb": {
+      "name": "Y-Nb",
+      "help": "Diagramma Y-Nb di Pearce et al. (1984)"
+    },
+    "YNbRb": {
+      "name": "Y-Nb-Rb",
+      "help": "Diagramma Y-Nb-Rb di Pearce et al. (1984)"
+    },
+    "YbTa": {
+      "name": "Yb-Ta",
+      "help": "Diagramma Yb-Ta di Pearce et al. (1984)"
+    },
+    "YbTaRb": {
+      "name": "Yb-Ta-Rb",
+      "help": "Diagramma Yb-Ta-Rb di Pearce et al. (1984)"
+    },
+    "TiSiSr": {
+      "name": "Ti-Si-Sr",
+      "help": "Diagramma Ti-Si-Sr di Vermeesch (2006)"
+    },
+    "LuEuSr": {
+      "name": "Lu-Eu-Sr",
+      "help": "Diagramma Lu-Eu-Sr di Vermeesch (2006)"
+    },
+    "TiVSc": {
+      "name": "Ti-V-Sc",
+      "help": "Diagramma Ti-V-Sc di Vermeesch (2006)"
+    },
+    "NbNaSr": {
+      "name": "Nb-Na-Sr",
+      "help": "Diagramma Nb-Na-Sr di Vermeesch (2006)"
+    },
+    "TiSmV": {
+      "name": "Ti-Sm-V",
+      "help": "Diagramma Ti-Sm-V di Vermeesch (2006)"
+    }
+  },
+  "params": {
+    "a": {
+      "name": "A",
+      "help": "A-F-M e A-T-M: Na₂O+K₂O (% in peso); QAPF: feldspato alcalino (%)"
+    },
+    "f": {
+      "name": "F",
+      "help": "A-F-M: ferro totale come FeO (% in peso); QAPF: feldspatoidi (%)"
+    },
+    "m": {
+      "name": "M",
+      "help": "MgO (% in peso)"
+    },
+    "t": {
+      "name": "T",
+      "help": "TiO₂ (% in peso)"
+    },
+    "q": {
+      "name": "Q",
+      "help": "quarzo (%)"
+    },
+    "p": {
+      "name": "P",
+      "help": "plagioclasio (%)"
+    },
+    "nbzry_type": {
+      "name": "Tipo d'analisi"
+    },
+    "nbzry_ternary": {
+      "name": "Diagramma ternario",
+      "help": "Produce un diagramma ternario invece di un diagramma bivariato"
+    },
+    "thtahf_type": {
+      "name": "Tipo d'analisi"
+    },
+    "thtahf_ternary": {
+      "name": "Diagramma ternario",
+      "help": "Produce un diagramma ternario invece di un diagramma bivariato"
+    },
+    "tiv_type": {
+      "name": "Tipo d'analisi"
+    },
+    "tiv_ternary": {
+      "name": "Diagramma ternario",
+      "help": "Produce un diagramma ternario invece di un diagramma bivariato"
     },
     "tizry_type": {
       "name": "Tipo d'analisi"
+    },
+    "tizry_ternary": {
+      "name": "Diagramma ternario",
+      "help": "Produce un diagramma ternario invece di un diagramma bivariato. Solo per LDA e QDA."
+    },
+    "zrti_type": {
+      "name": "Tipo d'analisi"
+    },
+    "zrti_ternary": {
+      "name": "Diagramma ternario",
+      "help": "Produce un diagramma ternario invece di un diagramma bivariato. Solo per LDA e QDA."
+    },
+    "tisisr_ternary": {
+      "name": "Diagramma ternario",
+      "help": "Produce un diagramma ternario invece di un diagramma bivariato"
+    },
+    "lueusr_ternary": {
+      "name": "Diagramma ternario",
+      "help": "Produce un diagramma ternario invece di un diagramma bivariato"
+    },
+    "tivsc_ternary": {
+      "name": "Diagramma ternario",
+      "help": "Produce un diagramma ternario invece di un diagramma bivariato"
+    },
+    "nbnasr_ternary": {
+      "name": "Diagramma ternario",
+      "help": "Produce un diagramma ternario invece di un diagramma bivariato"
+    },
+    "tismv_ternary": {
+      "name": "Diagramma ternario",
+      "help": "Produce un diagramma ternario invece di un diagramma bivariato"
+    },
+    "SiO2": {
+      "name": "SiO₂"
+    },
+    "TiO2": {
+      "name": "TiO₂"
+    },
+    "Al2O3": {
+      "name": "Al₂O₃"
+    },
+    "Fe2O3": {
+      "name": "Fe₂O₃"
+    },
+    "MnO": {
+      "name": "MnO"
+    },
+    "MgO": {
+      "name": "MgO"
+    },
+    "CaO": {
+      "name": "CaO"
     },
     "Na2O": {
       "name": "Na₂O"
@@ -49,24 +256,310 @@
     "K2O": {
       "name": "K₂O"
     },
-    "SiO2": {
-      "name": "SiO₂"
+    "P2O5": {
+      "name": "P₂O₅"
+    },
+    "H2O": {
+      "name": "H₂O"
+    },
+    "CO2": {
+      "name": "CO₂"
+    },
+    "plutonic": {
+      "name": "Plutoniche",
+      "help": "Se selezionato, usa il diagramma di Middlemost (1994), altrimenti quello di Le Maitre et al. (2004)"
+    },
+    "volcanic": {
+      "name": "Vulcaniche",
+      "help": "Se selezionato, usa il diagramma QAPF vulcanico di Le Maitre et al. (2004), altrimenti quello di Streckeisen (1967)"
+    },
+    "ternaryLogratio": {
+      "name": "Ternario",
+      "help": "Diagramma ternario o dei rapporti logaritmici"
+    },
+    "twoStage": {
+      "name": "Due stadi",
+      "help": "Applica il modello di evoluzione magmatica a due stadi di Vermeesch e Pease (2021) invece di quello a uno stadio"
+    },
+    "An": {
+      "name": "Anortite",
+      "help": "Anortite normativa (% in peso)"
+    },
+    "Ab": {
+      "name": "Albite",
+      "help": "Albite normativa (% in peso)"
+    },
+    "Or": {
+      "name": "Ortoclasio",
+      "help": "Ortoclasio normativo (% in peso)"
+    },
+    "Co": {
+      "name": "Co",
+      "help": "Concentrazioni di cobalto (ppm)"
+    },
+    "Cr": {
+      "name": "Cr",
+      "help": "Concentrazioni di cromo (ppm)"
+    },
+    "Eu": {
+      "name": "Eu",
+      "help": "Concentrazioni di europio (ppm)"
+    },
+    "La": {
+      "name": "La",
+      "help": "Concentrazioni di lantanio (ppm)"
+    },
+    "La_n": {
+      "name": "Laₙ",
+      "help": "Concentrazioni di lantanio normalizzate alle condriti"
+    },
+    "Lu": {
+      "name": "Lu",
+      "help": "Concentrazioni di lutezio (ppm)"
+    },
+    "Na": {
+      "name": "Na"
+    },
+    "Nb": {
+      "name": "Nb",
+      "help": "Concentrazioni di niobio (ppm)"
+    },
+    "Rb": {
+      "name": "Rb",
+      "help": "Concentrazioni di rubidio (ppm)"
+    },
+    "Sc": {
+      "name": "Sc"
+    },
+    "Si": {
+      "name": "Si"
+    },
+    "Sm": {
+      "name": "Sm"
+    },
+    "Sr": {
+      "name": "Sr",
+      "help": "Concentrazioni di stronzio (ppm)"
+    },
+    "Ta": {
+      "name": "Ta",
+      "help": "Concentrazioni di tantalio (ppm)"
+    },
+    "Th": {
+      "name": "Th",
+      "help": "Concentrazioni di torio (ppm)"
+    },
+    "Ti": {
+      "name": "Ti",
+      "help": "Concentrazioni di titanio (ppm) o TiO₂ (% in peso)"
+    },
+    "V": {
+      "name": "V",
+      "help": "Concentrazioni di vanadio (ppm)"
+    },
+    "Y": {
+      "name": "Y",
+      "help": "Concentrazioni di ittrio (ppm)"
+    },
+    "Y_SrY": {
+      "name": "Y",
+      "help": "Concentrazioni di ittrio (ppm)"
+    },
+    "Yb": {
+      "name": "Yb",
+      "help": "Concentrazioni di itterbio (ppm)"
+    },
+    "Yb_n": {
+      "name": "Ybₙ",
+      "help": "Concentrazioni di itterbio normalizzate alle condriti"
+    },
+    "Zr": {
+      "name": "Zr",
+      "help": "Concentrazioni di zirconio (ppm)"
+    },
+    "NdNd": {
+      "name": "¹⁴³Nd/¹⁴⁴Nd"
+    },
+    "SrSr": {
+      "name": "⁸⁷Sr/⁸⁶Sr"
+    },
+    "Pb64": {
+      "name": "²⁰⁶Pb/²⁰⁴Pb"
+    },
+    "Pb74": {
+      "name": "²⁰⁷Pb/²⁰⁴Pb"
+    },
+    "Pb84": {
+      "name": "²⁰⁸Pb/²⁰⁴Pb"
+    }
+  },
+  "optiongroups": {
+    "plot": {
+      "@title": {
+        "name": "Opzioni del diagramma",
+        "help": "Opzioni che controllano l'aspetto del diagramma"
+      },
+      "lwd": {
+        "name": "Spessore del bordo dei punti",
+        "help": "Spessore della linea dei punti, il valore predefinito è 1"
+      },
+      "cex": {
+        "name": "Dimensione dei punti",
+        "help": "Fattore di ingrandimento dei punti"
+      },
+      "pch": {
+        "name": "Simbolo dei punti",
+        "help": "Simbolo da usare: tra 0 e 25 per i simboli standard, tra 32 e 127 per i caratteri ASCII"
+      }
+    },
+    "tree": {
+      "@title": {
+        "name": "Opzioni del diagramma",
+        "help": "Opzioni che controllano l'aspetto dell'albero decisionale"
+      },
+      "cex": {
+        "name": "Dimensione del testo",
+        "help": "Fattore di ingrandimento del testo"
+      }
+    },
+    "CIPW": {
+      "@title": {
+        "name": "Opzioni CIPW",
+        "help": "Opzioni per il calcolo della norma CIPW"
+      },
+      "normsum": {
+        "name": "Normalizza",
+        "help": "Ricalcola la norma al 100%"
+      },
+      "cancrinite": {
+        "name": "Cancrinite",
+        "help": "Selezionare se è presente cancrinite"
+      },
+      "spinel": {
+        "name": "Spinello",
+        "help": "Calcola lo spinello per rocce con meno del 45% di SiO₂"
+      },
+      "complete.results": {
+        "name": "Tutti i minerali",
+        "help": "Mostra tutti i minerali, compresi quelli assenti e i termini estremi come enstatite e forsterite"
+      }
+    },
+    "decisionLine": {
+      "@title": {
+        "name": "Opzioni del limite decisionale",
+        "help": "Opzioni che controllano l'aspetto del limite decisionale nei diagrammi AFM e ATM"
+      },
+      "dlwd": {
+        "name": "Spessore della linea"
+      }
+    },
+    "BF": {
+      "@title": {
+        "name": "Indice di Bowen-Fenner",
+        "help": "Opzioni per la visualizzazione dell'indice di Bowen-Fenner"
+      },
+      "kde": {
+        "name": "KDE",
+        "help": "Aggiunge una stima kernel della densità al diagramma dei rapporti logaritmici"
+      },
+      "bw": {
+        "name": "Larghezza di banda",
+        "help": "Algoritmo per calcolare la larghezza di banda del kernel"
+      },
+      "decision": {
+        "name": "Limite decisionale",
+        "help": "Mostra BF=0 come linea"
+      }
+    },
+    "labels": {
+      "@title": {
+        "name": "Etichette",
+        "help": "Etichette lunghe o brevi per i campi di discriminazione"
+      },
+      "show.labels": {
+        "name": "Mostra etichette"
+      },
+      "short": {
+        "name": "Etichette brevi"
+      }
     }
   },
   "types": {
-    "tizry_type": {
+    "tiv_type": {
       "LDA": {
-        "name": "LDA"
+        "name": "LDA",
+        "help": "Analisi discriminante lineare"
       },
       "QDA": {
-        "name": "QDA"
+        "name": "QDA",
+        "help": "Analisi discriminante quadratica"
+      },
+      "Shervais": {
+        "name": "Shervais",
+        "help": "Limiti decisionali nominali di Shervais (1982)"
+      }
+    },
+    "tizry_type": {
+      "LDA": {
+        "name": "LDA",
+        "help": "Analisi discriminante lineare"
+      },
+      "QDA": {
+        "name": "QDA",
+        "help": "Analisi discriminante quadratica"
       },
       "Pearce": {
         "name": "Pearce",
-        "help": "Diagramma di Pearce"
+        "help": "Limiti decisionali nominali di Pearce e Cann (1973)"
       }
     },
-    "proportion": {
+    "nbzry_type": {
+      "LDA": {
+        "name": "LDA",
+        "help": "Analisi discriminante lineare"
+      },
+      "QDA": {
+        "name": "QDA",
+        "help": "Analisi discriminante quadratica"
+      },
+      "Meschede": {
+        "name": "Meschede",
+        "help": "Limiti decisionali nominali di Meschede (1986)"
+      }
+    },
+    "thtahf_type": {
+      "LDA": {
+        "name": "LDA",
+        "help": "Analisi discriminante lineare"
+      },
+      "QDA": {
+        "name": "QDA",
+        "help": "Analisi discriminante quadratica"
+      },
+      "Wood": {
+        "name": "Wood",
+        "help": "Limiti decisionali nominali di Wood (1980)"
+      }
+    },
+    "zrti_type": {
+      "LDA": {
+        "name": "LDA",
+        "help": "Analisi discriminante lineare"
+      },
+      "QDA": {
+        "name": "QDA",
+        "help": "Analisi discriminante quadratica"
+      },
+      "Pearce": {
+        "name": "Pearce",
+        "help": "Limiti decisionali nominali di Pearce e Cann (1973)"
+      },
+      "Dilek": {
+        "name": "Dilek",
+        "help": "Limiti decisionali nominali di Dilek e Furnes (2009)"
+      }
+    },
+    "proportion_TiO2": {
       "wt%": {
         "name": "% peso",
         "help": "percentuale in peso"
@@ -74,6 +567,48 @@
       "ppm": {
         "name": "ppm",
         "help": "parti per milione"
+      }
+    },
+    "proportion_SiO2": {
+      "wt%": {
+        "name": "% peso",
+        "help": "percentuale in peso"
+      },
+      "ppm": {
+        "name": "ppm",
+        "help": "parti per milione"
+      }
+    },
+    "proportion_Na2O": {
+      "wt%": {
+        "name": "% peso",
+        "help": "percentuale in peso"
+      },
+      "ppm": {
+        "name": "ppm",
+        "help": "parti per milione"
+      }
+    },
+    "bandwidth": {
+      "nrd0": {
+        "name": "Silverman",
+        "help": "Regola empirica di Silverman"
+      },
+      "nrd": {
+        "name": "Scott",
+        "help": "Variante di Scott della regola di Silverman"
+      },
+      "ucv": {
+        "name": "UCV",
+        "help": "Validazione incrociata non distorta"
+      },
+      "bcv": {
+        "name": "BCV",
+        "help": "Validazione incrociata distorta"
+      },
+      "SJ": {
+        "name": "Sheather e Jones",
+        "help": "Stima pilota delle derivate"
       }
     }
   }

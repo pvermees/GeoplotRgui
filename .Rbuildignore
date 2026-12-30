@@ -1,0 +1,9 @@
+^Dockerfile$
+^\.dockerignore$
+^geoplotr$
+^geoplotr\.deb$
+^package\.json$
+^package-lock\.json$
+^node_modules$
+^build/start-gui\.R$
+\.Rcheck$

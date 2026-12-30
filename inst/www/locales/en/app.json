@@ -2,21 +2,13 @@
   "title": "GeoplotR",
   "homelink": "https://github.com/pvermees/GeoplotR",
     "functions": {
-        "trees": {
-            "name": "Trees",
-            "help": "Functions resulting in decision tree plots"
-		},
-        "others": {
-            "name": "Others",
-            "help": "Functions that don't result in decision tree plots"
-		},
 	"cart_all": {
 	    "name": "CART (all)",
 	    "help": "decision tree for tectonic discrimination of basalts using major elements, trace elements, and isotopic ratios (Vermeesch, 2006)"
 	},
 	"cart_HFS": {
 	    "name": "CART (HFS)",
-	    "help": "decision tree for tectonic discrimination of basalts using only high field strenght elements (Vermeesch, 2006)"
+	    "help": "decision tree for tectonic discrimination of basalts using only high field strength elements (Vermeesch, 2006)"
 	},
 	"cart_ratios": {
 	    "name": "CART (ratios)",
@@ -40,7 +32,7 @@
 	},
 	"Pearce1976": {
 	    "name": "Pearce (1976)",
-	    "help": "Linear descriminant analysis of oceanic basalts by Pearce (1976), but without Fe2O3, and recast in a logratio form by Vermeesch (2006)"
+	    "help": "Linear discriminant analysis of oceanic basalts by Pearce (1976), but without Fe2O3, and recast in a logratio form by Vermeesch (2006)"
 	},
 	"ZrTi": {
 	    "name": "Zr-Ti",
@@ -62,6 +54,14 @@
 	    "name": "ATM",
 	    "help": "A-T-M diagram"
 	},
+	"CIPW": {
+	    "name": "CIPW",
+	    "help": "CIPW normative mineralogy (wt%)"
+	},
+	"Niggli": {
+	    "name": "Niggli",
+	    "help": "Niggli's cation-based normative mineralogy (catanorm)"
+	},
 	"CrY": {
 	    "name": "Cr-Y",
 	    "help": "Cr vs Y discriminant for MORB, IAT, and boninites of Dilek et al. (2007)"
@@ -76,7 +76,7 @@
 	},
 	"NbZrY": {
 	    "name": "Nb-Zr-Y",
-	    "help": "Discriminants for discriminant for arc, MORB, and within-plate basalts, Meschede (1986)"
+	    "help": "Discriminants for arc, MORB, and within-plate basalts, Meschede (1986)"
 	},
 	"ThNbLaYb": {
 	    "name": "Th-Nb-La-Yb",
@@ -219,6 +219,9 @@
 	"SiO2": {
 	    "name": "SiO₂"
 	},
+	"TiO2": {
+	    "name": "TiO₂"
+	},
 	"Al2O3": {
 	    "name": "Al₂O₃"
 	},
@@ -242,6 +245,12 @@
 	},
 	"P2O5": {
 	    "name": "P₂O₅"
+	},
+	"H2O": {
+	    "name": "H₂O"
+	},
+	"CO2": {
+	    "name": "CO₂"
 	},
 	"plutonic": {
 	    "name": "Plutonic",
@@ -285,11 +294,11 @@
 	},
 	"La": {
 	    "name": "La",
-	    "help": "Lathanum concentrations (ppm)"
+	    "help": "Lanthanum concentrations (ppm)"
 	},
 	"La_n": {
-	    "name": "La",
-	    "help": "Chondritic normalised lathanum concentrations"
+	    "name": "Laₙ",
+	    "help": "Chondritic normalised lanthanum concentrations"
 	},
 	"Lu": {
 	    "name": "Lu",
@@ -348,8 +357,8 @@
 	    "help": "Ytterbium concentrations (ppm)"
 	},
 	"Yb_n": {
-	    "name": "Yb",
-	    "help": "Chondritic normalised ytterbium concentrations (ppm)"
+	    "name": "Ybₙ",
+	    "help": "Chondritic normalised ytterbium concentrations"
 	},
 	"Zr": {
 	    "name": "Zr",
@@ -396,6 +405,38 @@
 	    "col": {
 		"name": "Point colour",
 		"help": "Main colour of the points drawn"
+	    }
+	},
+	"tree": {
+	    "@title": {
+		"name": "Plot options",
+		"help": "Options controlling how the decision tree looks"
+	    },
+	    "cex": {
+		"name": "Text size",
+		"help": "Magnification factor for the text"
+	    }
+	},
+	"CIPW": {
+	    "@title": {
+		"name": "CIPW options",
+		"help": "Options controlling the CIPW norm calculation"
+	    },
+	    "normsum": {
+		"name": "Normalise",
+		"help": "Recast the norm to 100%"
+	    },
+	    "cancrinite": {
+		"name": "Cancrinite",
+		"help": "Tick if cancrinite is present"
+	    },
+	    "spinel": {
+		"name": "Spinel",
+		"help": "Calculate spinel for rocks with less than 45% SiO₂"
+	    },
+	    "complete.results": {
+		"name": "All minerals",
+		"help": "Show all minerals, including absent ones and end members such as enstatite and forsterite"
 	    }
 	},
 	"decisionLine": {
@@ -470,7 +511,53 @@
 		"help": "The nominal decision boundaries of Pearce and Cann (1973)"
 	    }
 	},
-	"proportion": {
+	"nbzry_type": {
+	    "LDA": {
+		"name": "LDA",
+		"help": "Linear Discriminant Analysis"
+	    },
+	    "QDA": {
+		"name": "QDA",
+		"help": "Quadratic Discriminant Analysis"
+	    },
+	    "Meschede": {
+		"name": "Meschede",
+		"help": "The nominal decision boundaries of Meschede (1986)"
+	    }
+	},
+	"thtahf_type": {
+	    "LDA": {
+		"name": "LDA",
+		"help": "Linear Discriminant Analysis"
+	    },
+	    "QDA": {
+		"name": "QDA",
+		"help": "Quadratic Discriminant Analysis"
+	    },
+	    "Wood": {
+		"name": "Wood",
+		"help": "The nominal decision boundaries of Wood (1980)"
+	    }
+	},
+	"zrti_type": {
+	    "LDA": {
+		"name": "LDA",
+		"help": "Linear Discriminant Analysis"
+	    },
+	    "QDA": {
+		"name": "QDA",
+		"help": "Quadratic Discriminant Analysis"
+	    },
+	    "Pearce": {
+		"name": "Pearce",
+		"help": "The nominal decision boundaries of Pearce and Cann (1973)"
+	    },
+	    "Dilek": {
+		"name": "Dilek",
+		"help": "The nominal decision boundaries of Dilek and Furnes (2009)"
+	    }
+	},
+	"proportion_TiO2": {
 	    "wt%": {
 		"name": "weight %",
 		"help": "percentage by weight"
@@ -480,7 +567,17 @@
 		"help": "Parts per million"
 	    }
 	},
-	"proportion_TiO2": {
+	"proportion_SiO2": {
+	    "wt%": {
+		"name": "weight %",
+		"help": "percentage by weight"
+	    },
+	    "ppm": {
+		"name": "ppm",
+		"help": "Parts per million"
+	    }
+	},
+	"proportion_Na2O": {
 	    "wt%": {
 		"name": "weight %",
 		"help": "percentage by weight"
